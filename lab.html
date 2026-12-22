@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogicLab – Virtual Hardware Lab</title>
+  <meta name="description" content="LogicLab: build a virtual FPGA and a virtual embedded system in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">&#9638;</span>
+      <span class="brand-name">Your Name</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="lab.html" class="nav-cta active-page" aria-current="page">LogicLab</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="lab-title">
+      <h1>LogicLab</h1>
+      <p class="tagline">A virtual hardware lab in your browser</p>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Labs">
+      <button class="tab active" role="tab" id="tab-fpga"
+              aria-selected="true" aria-controls="fpga-lab" data-target="fpga-lab">
+        FPGA Lab
+      </button>
+      <button class="tab" role="tab" id="tab-embedded"
+              aria-selected="false" aria-controls="embedded-lab" data-target="embedded-lab" tabindex="-1">
+        Embedded Lab
+      </button>
+    </nav>
+
+    <!-- ============ FPGA LAB ============ -->
+    <section id="fpga-lab" class="lab" role="tabpanel" aria-labelledby="tab-fpga">
+      <div class="lab-intro">
+        <h2>FPGA Lab</h2>
+        <p>Design your own virtual FPGA: logic cells (lookup tables and flip-flops), programmable routing, and I/O.</p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="workspace" id="fpga-workspace">
+          <!-- Your FPGA canvas / cell grid will be drawn in here (fpga/ui.js) -->
+          <p class="placeholder">FPGA workspace &mdash; coming next: your first LUT.</p>
+        </div>
+
+        <aside class="sidebar">
+          <h3>Roadmap</h3>
+          <ul class="checklist" data-key="fpga">
+            <li><label><input type="checkbox"> One 4-input LUT with a truth table</label></li>
+            <li><label><input type="checkbox"> Add a D flip-flop and a clock</label></li>
+            <li><label><input type="checkbox"> Grid of logic cells</label></li>
+            <li><label><input type="checkbox"> Routing between cells</label></li>
+            <li><label><input type="checkbox"> Export / import bitstream (JSON)</label></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ EMBEDDED LAB ============ -->
+    <section id="embedded-lab" class="lab hidden" role="tabpanel" aria-labelledby="tab-embedded">
+      <div class="lab-intro">
+        <h2>Embedded Lab</h2>
+        <p>Design a tiny microcontroller: CPU, memory, an assembler, and memory-mapped LEDs and buttons.</p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="workspace" id="embedded-workspace">
+          <!-- Your CPU view, code editor and LEDs will go in here (embedded/ui.js) -->
+          <p class="placeholder">Embedded workspace &mdash; coming next: CPU registers and your first instructions.</p>
+        </div>
+
+        <aside class="sidebar">
+          <h3>Roadmap</h3>
+          <ul class="checklist" data-key="embedded">
+            <li><label><input type="checkbox"> CPU state + 4 instructions</label></li>
+            <li><label><input type="checkbox"> Assembler (text &rarr; machine code)</label></li>
+            <li><label><input type="checkbox"> Step / Run / Reset controls</label></li>
+            <li><label><input type="checkbox"> Memory-mapped LEDs and button</label></li>
+            <li><label><input type="checkbox"> Timer</label></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>LogicLab &middot; <a href="index.html">&larr; Back to About</a></p>
+  </footer>
+
+  <!-- Only the lab page needs this script -->
+  <script src="app.js"></script>
+</body>
+</html>
