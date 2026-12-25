@@ -11,6 +11,8 @@
   // ----- State: the 16 output bits, and the 4 input switches -----
   let table = and4.slice();                     // copy of the AND table, so we can edit it
   const inputs = [0, 0, 0, 0];                  // a, b, c, d
+  const flipFlop = createDFlipFlop();           // the D flip-flop after the LUT
+  let registered = false;                       // false: output = LUT. true: output = Q
   const NAMES = ['a', 'b', 'c', 'd'];
 
   const presets = {
@@ -63,10 +65,41 @@
   // ----- Diagram (drawn by diagram.js). Clicking a pin flips that input -----
   const diagramWrap = make('div', 'lut-diagram-wrap');
   root.append(diagramWrap);
-  const diagram = createLutDiagram(diagramWrap, i => {
-    inputs[i] = 1 - inputs[i];
-    refresh();
+  const diagram = createLutDiagram(diagramWrap, {
+    onInputClick: i => { inputs[i] = 1 - inputs[i]; refresh(); },
+    onClock: tick,
+    onToggleMode: toggleMode
   });
+
+  // ----- Flip-flop controls -----
+  const ffBox = make('div', 'lut-presets');
+  ffBox.append(make('span', 'lut-label', 'Flip-flop:'));
+  const modeBtn = make('button', 'lut-preset-btn');
+  modeBtn.type = 'button';
+  modeBtn.addEventListener('click', toggleMode);
+  const clockBtn = make('button', 'lut-preset-btn', 'Clock \u2191');
+  clockBtn.type = 'button';
+  clockBtn.addEventListener('click', tick);
+  const resetBtn = make('button', 'lut-preset-btn', 'Reset Q');
+  resetBtn.type = 'button';
+  resetBtn.addEventListener('click', () => { flipFlop.reset(); refresh(); });
+  const ffReadout = make('span', 'lut-readout');
+  ffBox.append(modeBtn, clockBtn, resetBtn, ffReadout);
+  root.append(ffBox);
+
+  // The clock ticks: Q copies D, where D is the LUT result right now
+  function tick() {
+    flipFlop.clock(currentLutOutput());
+    diagram.pulse();
+    refresh();
+  }
+  function toggleMode() {
+    registered = !registered;
+    refresh();
+  }
+  function currentLutOutput() {
+    return lutOutput(table, inputs[0], inputs[1], inputs[2], inputs[3]);
+  }
 
   // ----- Preset buttons -----
   const presetBox = make('div', 'lut-presets');
@@ -123,7 +156,9 @@
   // ----- Redraw everything from the current state -----
   function refresh() {
     const position = inputs[0] * 8 + inputs[1] * 4 + inputs[2] * 2 + inputs[3];
-    const output = lutOutput(table, inputs[0], inputs[1], inputs[2], inputs[3]);
+    const lutOut = currentLutOutput();                        // what the LUT says right now (this is D)
+    const q = flipFlop.getQ();                                // what the flip-flop has stored
+    const output = cellOutput(lutOut, q, registered);         // what the cell sends out
 
     switchButtons.forEach((btn, i) => {
       btn.textContent = inputs[i];
@@ -135,7 +170,10 @@
     led.classList.toggle('on', output === 1);
     ledText.textContent = output;
 
-    diagram.update(inputs, table, position, output);
+    modeBtn.textContent = registered ? 'Output: registered (Q)' : 'Output: direct (LUT)';
+    ffReadout.textContent = 'D = ' + lutOut + '   Q = ' + q;
+
+    diagram.update({ inputs: inputs, table: table, position: position, lutOut: lutOut, q: q, registered: registered, output: output });
 
     rows.forEach((tr, i) => tr.classList.toggle('active', i === position));
     outButtons.forEach((btn, i) => {
