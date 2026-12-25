@@ -246,3 +246,73 @@ main { flex: 1; padding: 28px; max-width: 1100px; width: 100%; margin: 0 auto; }
   * { transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- FPGA Lab: LUT demo ---------- */
+.workspace.has-ui { display: block; border-style: solid; }
+.lut-title { margin: 0 0 4px; }
+.lut-hint { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+
+.lut-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.lut-switches { display: flex; gap: 14px; }
+.lut-switch, .lut-led-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lut-switch-name { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); text-transform: uppercase; }
+
+.lut-switch-btn {
+  width: 52px; height: 52px; font: inherit; font-family: var(--mono); font-size: 1.2rem; font-weight: 700;
+  color: var(--muted); background: var(--panel-2); border: 2px solid var(--border); border-radius: 10px; cursor: pointer;
+}
+.lut-switch-btn.on { color: #04120a; background: var(--accent); border-color: var(--accent); }
+.lut-switch-btn:focus-visible, .lut-out-btn:focus-visible, .lut-preset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.lut-led { width: 44px; height: 44px; border-radius: 50%; background: var(--panel-2); border: 2px solid var(--border); }
+.lut-led.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px var(--accent); }
+.lut-led-text { font-family: var(--mono); font-size: 0.85rem; }
+
+.lut-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.lut-label { color: var(--muted); font-size: 0.9rem; margin-right: 4px; }
+.lut-preset-btn {
+  font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; cursor: pointer;
+}
+.lut-preset-btn:hover { background: var(--panel-2); border-color: var(--muted); }
+
+.lut-table-wrap { overflow-x: auto; }
+.lut-table { border-collapse: collapse; font-family: var(--mono); font-size: 0.9rem; min-width: 280px; }
+.lut-table th, .lut-table td { padding: 4px 14px; text-align: center; border-bottom: 1px solid var(--border); }
+.lut-table th { color: var(--muted); font-weight: 600; }
+.lut-index { color: var(--muted); }
+.lut-table tr.active td { background: var(--panel-2); }
+.lut-table tr.active { outline: 1px solid var(--accent); }
+.lut-out-btn {
+  width: 36px; font: inherit; color: var(--muted); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+}
+.lut-out-btn.on { color: #04120a; background: var(--accent); border-color: var(--accent); }
+
+/* ---------- FPGA Lab: LUT diagram ---------- */
+.lut-diagram-wrap { margin-bottom: 18px; }
+.lut-diagram { display: block; width: 100%; max-width: 640px; height: auto; }
+.lut-diagram text { font-family: var(--mono); fill: var(--text); }
+.lut-diagram .dg-box { fill: var(--panel-2); stroke: var(--border); stroke-width: 2; }
+.lut-diagram .dg-title { font-size: 16px; font-weight: 700; }
+.lut-diagram .dg-small { font-size: 11px; fill: var(--muted); }
+.lut-diagram .dg-center { text-anchor: middle; }
+.lut-diagram .dg-big { font-size: 36px; font-weight: 700; fill: var(--accent); }
+.lut-diagram .dg-name { font-size: 18px; font-weight: 700; fill: var(--muted); }
+.lut-diagram .dg-index { font-size: 10px; fill: var(--muted); text-anchor: end; }
+.lut-diagram .dg-bit { font-size: 11px; text-anchor: middle; fill: var(--muted); }
+.lut-diagram .dg-bit.sel { fill: #04120a; font-weight: 700; }
+.lut-diagram .dg-cell { fill: var(--panel); stroke: var(--border); stroke-width: 1; }
+.lut-diagram .dg-cell.sel { fill: var(--accent); stroke: var(--accent); }
+.lut-diagram .dg-wire { fill: none; stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
+.lut-diagram .dg-wire.on { stroke: var(--accent); }
+.lut-diagram .dg-pin { cursor: pointer; }
+.lut-diagram .dg-pin circle { fill: var(--panel-2); stroke: var(--border); stroke-width: 2; }
+.lut-diagram .dg-pin circle.on { fill: var(--accent); stroke: var(--accent); }
+.lut-diagram .dg-pin:hover circle { stroke: var(--muted); }
+.lut-diagram .dg-pin:focus-visible { outline: none; }
+.lut-diagram .dg-pin:focus-visible circle { stroke: var(--text); stroke-width: 3; }
+.lut-diagram .dg-pin-text { font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.lut-diagram .dg-led { fill: var(--panel-2); stroke: var(--border); stroke-width: 2; }
+.lut-diagram .dg-led.on { fill: var(--accent); stroke: var(--accent); filter: drop-shadow(0 0 8px var(--accent)); }
+.lut-diagram .dg-pin circle.on + .dg-pin-text, .lut-diagram .dg-led.on + .dg-pin-text { fill: #04120a; }
